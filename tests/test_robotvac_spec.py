@@ -26,6 +26,12 @@ HITS = [
     ("Roborock Q7 Max Saugroboter", "Q7 Max", "Roborock"),
     ("Roborock Q5+ Saugroboter", "Q5+", "Roborock"),
     ("Roborock Q8 Max Saug- und Wischroboter", "Q8 Max", "Roborock"),
+    # Q10: 10,000 Pa, beats the D9 Pro on suction
+    ("Roborock Q10 S5+", "Q10 S5+", "Roborock"),
+    ("Roborock Q10 S5 Saugroboter", "Q10 S5", "Roborock"),
+    ("Roborock Q10 X5+ mit Absaugstation", "Q10 X5+", "Roborock"),
+    ("Roborock Q10 X5 Saugroboter", "Q10 X5", "Roborock"),
+    ("Roborock Q10 Saugroboter", "Q10", "Roborock"),
     ("Roborock S7 mit Ladestation", "S7", "Roborock"),
     ("Xiaomi Roborock S7", "S7", "Roborock"),
     ("Roborock S7 inkl. Zubehör", "S7", "Roborock"),
