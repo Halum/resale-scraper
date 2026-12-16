@@ -1,4 +1,4 @@
-"""Classify/combos for Roborock/Dreame/Xiaomi lidar robot vacuums, 15-60EUR.
+"""Classify/combos for Roborock/Dreame/Xiaomi lidar robot vacuums, 15-75EUR.
 Plugs into common/kleinanzeigen_engine.py + common/vinted_engine.py, which own
 the scrape loop, DB and export.
 

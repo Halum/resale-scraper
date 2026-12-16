@@ -1,7 +1,7 @@
 {
   "notify": true,
   "min_price": 15,
-  "max_price": 60,
+  "max_price": 75,
   "brands": {
     "Roborock": [
       "S6 MaxV",

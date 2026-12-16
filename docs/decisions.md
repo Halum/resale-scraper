@@ -2,7 +2,7 @@
 
 ## robotvac product
 
-- Scope: used lidar robot vacuums from Roborock, Dreame and Xiaomi (incl. Mijia), 15-60 €, Kleinanzeigen and Vinted. Models live in `products/robotvac/config.json`. The Roborock Q10 series (Q10, S5, S5+, X5, X5+) is in: at 10,000 Pa it beats the D9 Pro on suction, and the S5 adds a VibraRise sonic mop.
+- Scope: used lidar robot vacuums from Roborock, Dreame and Xiaomi (incl. Mijia), 15-75 €, Kleinanzeigen and Vinted. Models live in `products/robotvac/config.json`. The Roborock Q10 series (Q10, S5, S5+, X5, X5+) is in: at 10,000 Pa it beats the D9 Pro on suction, and the S5 adds a VibraRise sonic mop.
 - Models older than the Dreame D9 generation are excluded (Roborock S5, S5 Max, S50, S55, S6, S6 Pure, Xiaomi 1S), as are the Dreame D9 family, gyro/camera budget models (Xiaomi E-series, T12, Roborock E4/E5, Lefant), the Roborock Q7 M5, the Xiaomi Mop P and Mop Pro (2,100 Pa, 3,200 mAh, weaker than the D9 Pro Sajjad owns), and the Dreame D10 and D10 Plus (same 4,000 Pa as the D9 Pro; their only gain is a self-emptying station).
 - The deals skill passes only models that clearly beat the D9 Pro: more suction (above 4,000 Pa), better mopping (sonic or rotating mop, mop-washing station) or camera obstacle avoidance. A self-emptying station alone is not enough; Sajjad empties the bin by hand.
 - The deals skill passes only fully working units: any named defect fails, even one small part (a leaking water tank, a broken mop), never "buy a new part and it works".
