@@ -33,8 +33,8 @@ sleep $((RANDOM % 1800))
 
 FAILURES=()
 {
-  # charger paused 2026-11-12: add it back to this list to resume scraping it
-  for product in robotvac macbook macbookm4 m2 m3 m5 router ipad; do
+  # paused (add back to this list to resume): charger 2026-11-12, router and robotvac 2026-12-22
+  for product in macbook macbookm4 m2 m3 m5 ipad; do
     echo "== $(date +%T) $product/kleinanzeigen =="
     (cd "products/$product" && timeout -k 30 "$PRODUCT_TIMEOUT" uv run python kleinanzeigen.py)
     rc=$?
