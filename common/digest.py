@@ -16,7 +16,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 PRODUCTS = [("macbook", "MacBook"), ("macbookm4", "M4"), ("m5", "M5"),
             ("m2", "M2"), ("m3", "M3"), ("ipad", "iPad"),
             ("charger", "Charger"), ("router", "Router"),
-            ("robotvac", "RobotVac")]
+            ("robotvac", "RobotVac"), ("ssd", "SSD")]
 
 
 def counts(db, cutoff):

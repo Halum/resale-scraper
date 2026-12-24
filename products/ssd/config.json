@@ -1,0 +1,9 @@
+{
+  "notify": false,
+  "min_price": 15,
+  "max_price": 120,
+  "caps": {"1000": 120, "500": 60},
+  "queries": ["ssd 1tb", "nvme 1tb", "ssd 500gb", "nvme 500gb"],
+  "kleinanzeigen": {"cat": "", "sort": "neuste", "first_pages": 10, "pages": 2, "dates": false},
+  "vinted": {"first_pages": 10, "pages": 2, "dates": false}
+}

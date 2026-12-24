@@ -21,6 +21,9 @@ PATH=/usr/local/bin:/usr/bin:/bin
 30 9  * * * /opt/scraper/deploy/run_all_vinted.sh
 30 20 * * * /opt/scraper/deploy/run_all_vinted.sh
 
+# SSD hunt, every 3 hours at :45, clear of the router downtime at 23:30-23:40.
+45 */3 * * * /opt/scraper/deploy/run_ssd.sh
+
 # Sold-ad sweep, once daily. Dated log file so run_all.sh's 30-day prune
 # (find /var/log/scraper -mtime +30) can age it out -- a single
 # perpetually-appended file never ages by mtime.

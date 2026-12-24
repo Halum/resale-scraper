@@ -81,3 +81,9 @@ def rows_by_bucket(conn):
         rows.setdefault(bucket, []).append(
             [id_, price, spec_num, spec_label, title, href, posted, first_seen, json.loads(meta) if meta else None])
     return rows
+
+
+def pages_for(conn, source, platform_cfg):
+    """Listing pages to fetch: "first_pages" until this source has stored an ad."""
+    ran = conn.execute("SELECT 1 FROM ads WHERE source=? LIMIT 1", (source,)).fetchone()
+    return platform_cfg["pages"] if ran else platform_cfg.get("first_pages", platform_cfg["pages"])
