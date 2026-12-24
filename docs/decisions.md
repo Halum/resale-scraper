@@ -13,3 +13,11 @@
 - Vinted alerts for robotvac are off (`vinted.notify: false`, agent-made on Sajjad's request, 2026-11-06): the first Vinted run's matches were mostly French, Italian and Dutch spare-part listings that the German accessory words miss. Vinted is still scraped into the viewer. Turn alerts back on once the filter knows those part words.
 - The viewer returns empty rows for a product whose `hunt.db` does not exist yet and never creates the file (the viewer runs as root; a root-owned db would block the scraper user).
 - Branching: this repo has only `main` (push deploys). Features branch from `main` and merge back with `--no-ff`.
+
+## ssd product
+
+- Scope: used SSDs of any type (external, NVMe, SATA), 500 GB up to 60 € and 1 TB up to 120 € item price, Kleinanzeigen and Vinted. Sajjad's use is Mac Time Machine.
+- Kleinanzeigen hits need "Direkt kaufen". Each size has its own table in the viewer.
+- Runs every 3 hours through `deploy/run_ssd.sh`: 10 listing pages per query on a source's first run, 2 after.
+- Alerts are off (agent-made, 2026-12-24): results are read in the viewer. No posted dates are fetched, so a first run with many hits stays inside its time cap (agent-made, 2026-12-24).
+- Vinted is scraped for SSDs only since 2026-12-24 (Sajjad): the `run_all_vinted.sh` cron lines are commented out.

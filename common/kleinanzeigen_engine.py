@@ -10,7 +10,7 @@ import re, sys, json
 from collections import Counter
 
 from common.browser import pace
-from common.store import db, seen_ids, upsert, rows_by_bucket
+from common.store import db, seen_ids, upsert, rows_by_bucket, pages_for
 from common.skipflag import platform_enabled
 from common.notify import notify_hits
 from common.log import log
@@ -63,10 +63,12 @@ def empty_page_reason_html(html):
     return "unknown"
 
 
-def srp_url(q, page, min_price, max_price, cat):
+def srp_url(q, page, min_price, max_price, cat, sort=""):
     from urllib.parse import quote
     slug = quote(q.replace(" ", "-"))
     p = f"seite:{page}/" if page > 1 else ""
+    if sort:
+        p = f"sortierung:{sort}/{p}"
     return (f"https://www.kleinanzeigen.de/s-{p}anzeige:angebote/"
             f"preis:{min_price}:{max_price}/{slug}/k0{cat}")
 
@@ -90,7 +92,7 @@ def filter_ads(ads, seen, only_new, min_price, max_price, classify):
 
 
 def collect_flaresolverr(seen, only_new, queries, pages, *, min_price, max_price,
-                         cat, classify):
+                         cat, classify, sort="", dates=True):
     """Scrape all queries via FlareSolverr, filter, then fetch posted dates
     for confirmed hits. Returns (ads, hits, skipped)."""
     ads = {}
@@ -98,7 +100,7 @@ def collect_flaresolverr(seen, only_new, queries, pages, *, min_price, max_price
         for q in queries:
             for n in range(1, pages + 1):
                 try:
-                    html = fetch_html(srp_url(q, n, min_price, max_price, cat))
+                    html = fetch_html(srp_url(q, n, min_price, max_price, cat, sort))
                 except FetchError as e:
                     log.warning(f"[list] {q!r} page {n}: fetch failed ({e})")
                     break
@@ -121,7 +123,7 @@ def collect_flaresolverr(seen, only_new, queries, pages, *, min_price, max_price
     log.info(f"[filter] {len(hits)} hit, {len(skipped)} skipped (of {len(ads)} scanned)")
 
     consecutive_failures = 0
-    for i, (pr, spec_num, spec_label, a) in enumerate(hits, 1):
+    for i, (pr, spec_num, spec_label, a) in enumerate(hits if dates else [], 1):
         if consecutive_failures >= DETAIL_FAIL_LIMIT:
             log.warning(f"[warn] {DETAIL_FAIL_LIMIT} consecutive detail fetches failed -- "
                         f"skipping posted dates for the remaining {len(hits) - i + 1} hits. "
@@ -144,15 +146,17 @@ def run(*, here, cfg, min_price, max_price, cat, classify, combos, spec_suffix):
     only_new = "--all" not in sys.argv
     test = "--test" in sys.argv
     queries = combos()[:2] if test else combos()
-    pages = 1 if test else cfg["kleinanzeigen"]["pages"]
 
     db_path = here / "hunt.db"
     with db(db_path) as conn:
         known = seen_ids(conn)  # always the true pre-run set, for notify -- independent of --all
         seen = known if only_new else set()
+        pcfg = cfg["kleinanzeigen"]
+        pages = 1 if test else pages_for(conn, "kleinanzeigen", pcfg)
         ads, hits, skipped = collect_flaresolverr(
             seen, only_new, queries, pages, min_price=min_price,
-            max_price=max_price, cat=cat, classify=classify)
+            max_price=max_price, cat=cat, classify=classify,
+            sort=pcfg.get("sort", ""), dates=pcfg.get("dates", True))
 
         log.info(f"== MATCH == ({len(hits)})")
         for pr, spec_num, spec_label, a in sorted(hits, key=lambda r: r[0]):

@@ -10,7 +10,7 @@ import re, sys, json
 from collections import Counter
 
 from common.browser import pace
-from common.store import db, seen_ids, upsert, rows_by_bucket
+from common.store import db, seen_ids, upsert, rows_by_bucket, pages_for
 from common.skipflag import platform_enabled
 from common.notify import notify_hits
 from common.log import log
@@ -52,7 +52,7 @@ def fetch_date_html(href):
 
 
 def collect_flaresolverr(seen, only_new, queries, pages, *, min_price, max_price,
-                         extra_qs, classify):
+                         extra_qs, classify, dates=True):
     """Scrape all queries via FlareSolverr, filter, then fetch posted dates
     for confirmed hits. Returns (ads, hits, skipped)."""
     ads = {}
@@ -99,7 +99,7 @@ def collect_flaresolverr(seen, only_new, queries, pages, *, min_price, max_price
     log.info(f"[filter] {len(hits)} hit, {len(skipped)} skipped (of {len(ads)} scanned)")
 
     consecutive_failures = 0
-    for i, (pr, spec_num, spec_label, a) in enumerate(hits, 1):
+    for i, (pr, spec_num, spec_label, a) in enumerate(hits if dates else [], 1):
         if consecutive_failures >= DETAIL_FAIL_LIMIT:
             log.warning(f"[warn] {DETAIL_FAIL_LIMIT} consecutive detail fetches failed -- "
                         f"skipping posted dates for the remaining {len(hits) - i + 1} hits. "
@@ -121,15 +121,16 @@ def run(*, here, cfg, min_price, max_price, classify, combos, extra_qs="", spec_
     only_new = "--all" not in sys.argv
     test = "--test" in sys.argv
     queries = combos()[:2] if test else combos()
-    pages = 1 if test else cfg["vinted"]["pages"]
 
     db_path = here / "hunt.db"
     with db(db_path) as conn:
         known = seen_ids(conn)  # always the true pre-run set, for notify -- independent of --all
         seen = known if only_new else set()
+        pages = 1 if test else pages_for(conn, "vinted", cfg["vinted"])
         ads, hits, skipped = collect_flaresolverr(
             seen, only_new, queries, pages, min_price=min_price,
-            max_price=max_price, extra_qs=extra_qs, classify=classify)
+            max_price=max_price, extra_qs=extra_qs, classify=classify,
+            dates=cfg["vinted"].get("dates", True))
 
         for pr, spec_num, spec_label, a in hits:
             upsert(conn, a["id"], "vinted", "match", pr, spec_num, spec_label,

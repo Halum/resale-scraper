@@ -103,3 +103,11 @@ def test_posted_date_ignores_seller_member_since():
     assert kleinanzeigen_posted_date(html.replace("&quot;", '"')) == "05.01.2026"
     # No known date marker at all: unknown beats a wrong date.
     assert kleinanzeigen_posted_date("<p>Aktiv seit 18.10.2012</p>") is None
+
+
+def test_vinted_title_on_a_div_inside_the_anchor():
+    from common.parse import parse_vinted_cards
+    html = ('<a href="/items/1-ssd?referrer=catalog" data-testid="product-item-id-1--overlay-link">'
+            '<span hidden="">,</span><div title="SSD 1TB, brand: X, 65.00 €"></div></a>')
+    assert parse_vinted_cards(html) == [{"href": "https://www.vinted.de/items/1-ssd?referrer=catalog",
+                                         "title": "SSD 1TB, brand: X, 65.00 €"}]
