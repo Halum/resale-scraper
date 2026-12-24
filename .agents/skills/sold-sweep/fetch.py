@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""fetch.py [--products a,b] [--like text] [--limit 500] [--size 100] [--skip-days 7]
-Pull the not-yet-sold Kleinanzeigen ads from the scraper host, one entry per
+"""fetch.py [--site vinted] [--products a,b] [--like text] [--limit 500] [--size 100] [--skip-days 7]
+Pull the not-yet-sold Kleinanzeigen (or Vinted) ads from the scraper host, one entry per
 ad id (an ad can sit in several product DBs), least-recently-checked first,
 drop ads checked in the last --skip-days days (a sweep already found
 them live), keep --limit of them, and split those into work groups G1..Gn of --size ads in
@@ -11,6 +11,7 @@ import argparse, datetime, json, os, pathlib, subprocess
 W = pathlib.Path(os.environ.get("SOLD_SWEEP_DIR", pathlib.Path.home() / ".cache/sold-sweep"))
 ap = argparse.ArgumentParser()
 ap.add_argument("--products", default="macbook,macbookm4,m2,m3,m5")
+ap.add_argument("--site", choices=["kleinanzeigen", "vinted"], default="kleinanzeigen")
 ap.add_argument("--like", help="only titles containing this text (case-insensitive)")
 ap.add_argument("--skip-days", type=int, default=7, help="skip ads checked this recently")
 ap.add_argument("--limit", type=int, default=500, help="ads per sweep (5 agents of 100)")
@@ -22,11 +23,11 @@ import sqlite3, json, sys
 for p in sys.argv[1].split(','):
     c = sqlite3.connect(f'/opt/scraper/products/{p}/hunt.db')
     for i, t, h, ck in c.execute("SELECT id, title, href, json_extract(meta, '$.checked_at') FROM ads "
-                                 "WHERE href LIKE '%kleinanzeigen.de%' "
-                                 "AND (meta IS NULL OR json_extract(meta, '$.sold') IS NULL)"):
+                                 "WHERE source=? "
+                                 "AND (meta IS NULL OR json_extract(meta, '$.sold') IS NULL)", (sys.argv[2],)):
         print(json.dumps([p, str(i), t, h, ck or '']))
 """
-out = subprocess.run(["ssh", "scraper", "python3", "-", a.products], input=remote,
+out = subprocess.run(["ssh", "scraper", "python3", "-", a.products, a.site], input=remote,
                      capture_output=True, text=True, check=True).stdout
 ads = {}
 for line in out.splitlines():
