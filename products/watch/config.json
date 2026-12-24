@@ -1,0 +1,7 @@
+{
+  "min_price": 40,
+  "max_price": 100,
+  "queries": ["oneplus watch 3", "one plus watch 3"],
+  "kleinanzeigen": {"cat": "", "sort": "neuste", "first_pages": 3, "pages": 1, "dates": false},
+  "vinted": {"first_pages": 3, "pages": 1, "dates": false}
+}
