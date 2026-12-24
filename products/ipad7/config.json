@@ -1,0 +1,9 @@
+{
+  "notify": false,
+  "min_price": 25,
+  "max_price": 70,
+  "queries": ["ipad 7", "ipad 7. generation", "ipad 7 128gb", "ipad 10.2 2019"],
+  "queries_vinted": ["ipad 7", "ipad 7 128", "ipad 10.2 2019", "ipad 2019"],
+  "kleinanzeigen": {"cat": "c285", "sort": "neuste", "first_pages": 5, "pages": 2, "dates": false},
+  "vinted": {"first_pages": 5, "pages": 2, "dates": false}
+}
