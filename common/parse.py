@@ -68,7 +68,9 @@ def parse_kleinanzeigen_cards(html):
 
 # --- Vinted listing --------------------------------------------------------
 # Mirrors CARD_SEL = 'a[data-testid$="--overlay-link"]'
-_VI_ANCHOR = re.compile(r'<a[^>]*data-testid="[^"]*--overlay-link"[^>]*>')
+# The whole element, not just the start tag: the title attribute has been seen on
+# the <a> itself and on a <div> inside it.
+_VI_ANCHOR = re.compile(r'(<a[^>]*data-testid="[^"]*--overlay-link"[^>]*>)(.*?)</a>', re.S)
 _A_HREF = re.compile(r'href="([^"]+)"')
 _A_TITLE = re.compile(r'title="([^"]+)"')
 
@@ -78,9 +80,9 @@ def parse_vinted_cards(html):
     {href, title}. hrefs are relative in static HTML, so absolutise them; the
     live DOM's e.href was already absolute."""
     out = []
-    for tag in _VI_ANCHOR.findall(html):
+    for tag, inner in _VI_ANCHOR.findall(html):
         m_href = _A_HREF.search(tag)
-        m_title = _A_TITLE.search(tag)
+        m_title = _A_TITLE.search(tag) or _A_TITLE.search(inner)
         if not (m_href and m_title):
             continue
         href = _html.unescape(m_href.group(1))
