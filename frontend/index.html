@@ -107,6 +107,7 @@
   <div class="tab" data-tab="ssd1tb">SSD 1TB</div>
   <div class="tab" data-tab="ssd500">SSD 500GB</div>
   <div class="tab" data-tab="watch">Watch 3</div>
+  <div class="tab" data-tab="ipad7">iPad 7</div>
   <div class="tab" data-tab="trends">Trends</div>
 </div>
 
@@ -300,6 +301,22 @@
     <th></th>
   </tr></thead><tbody></tbody></table>
   <div class="pager" id="watch-match-pager"></div>
+</div>
+
+<div class="panel" id="panel-ipad7">
+  <div class="subtitle">iPad 7 (2019), 128 GB, 25-70€. "?GB": the ad states no storage, ask the seller.</div>
+  <h2>Match</h2>
+  <table id="ipad7-match" data-spec-suffix="GB"><thead><tr>
+    <th data-col="1" data-type="num">Price</th>
+    <th data-col="2" data-type="num">Storage</th>
+    <th data-col="3" data-type="str">Pay</th>
+    <th data-col="7" data-type="str">Added</th>
+    <th data-col="8" data-type="str">Platform</th>
+    <th data-col="6" data-type="date">Posted</th>
+    <th data-col="4" data-type="str">Listing</th>
+    <th></th>
+  </tr></thead><tbody></tbody></table>
+  <div class="pager" id="ipad7-match-pager"></div>
 </div>
 
 <div class="panel" id="panel-trends">
@@ -826,8 +843,8 @@ async function loadResults(product) {
 
 (async () => {
   try {
-    const [mac, m2, m3, m4, m5, charger, router, ipad, robotvac, ssd, watch] = await Promise.all(
-      ['macbook', 'm2', 'm3', 'macbookm4', 'm5', 'charger', 'router', 'ipad', 'robotvac', 'ssd', 'watch'].map(loadResults));
+    const [mac, m2, m3, m4, m5, charger, router, ipad, robotvac, ssd, watch, ipad7] = await Promise.all(
+      ['macbook', 'm2', 'm3', 'macbookm4', 'm5', 'charger', 'router', 'ipad', 'robotvac', 'ssd', 'watch', 'ipad7'].map(loadResults));
     renderPaged('mac-match', 'mac-match-pager', mac.match, 'macbook', 'mac');
     renderPaged('m2-match', 'm2-match-pager', m2.match, 'm2', 'm2');
     renderPaged('m3-match', 'm3-match-pager', m3.match, 'm3', 'm3');
@@ -840,6 +857,7 @@ async function loadResults(product) {
     renderPaged('ssd1tb-match', 'ssd1tb-match-pager', ssd.match.filter(r => r[2] === 1000), 'ssd', 'ssd1tb');
     renderPaged('ssd500-match', 'ssd500-match-pager', ssd.match.filter(r => r[2] === 500), 'ssd', 'ssd500');
     renderPaged('watch-match', 'watch-match-pager', watch.match, 'watch', 'watch');
+    renderPaged('ipad7-match', 'ipad7-match-pager', ipad7.match, 'ipad7', 'ipad7');
     renderTrends([mac, m2, m3, m4, m5]);
   } catch (e) {
     document.getElementById('err').textContent =

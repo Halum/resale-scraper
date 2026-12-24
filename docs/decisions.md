@@ -21,3 +21,9 @@
 - Runs every 3 hours through `deploy/run_ssd.sh`: 10 listing pages per query on a source's first run, 2 after.
 - Alerts are off (agent-made, 2026-12-24): results are read in the viewer. No posted dates are fetched, so a first run with many hits stays inside its time cap (agent-made, 2026-12-24).
 - Vinted is scraped for SSDs only since 2026-12-24 (Sajjad): the `run_all_vinted.sh` cron lines are commented out.
+
+## ipad7 product
+
+- Scope: used iPad 7 (2019) with 128 GB, 25 to 70 € item price, Kleinanzeigen and Vinted, for pen handwriting (Sajjad, 2026-12-24).
+- An ad that states another storage is skipped; one that states none is kept and shows "?GB", because sellers often leave the size out of the title (agent-made, 2026-12-24).
+- Ads without "Direkt kaufen" are kept and labelled. Runs with the SSD and watch hunts, alerts off (agent-made, 2026-12-24).
