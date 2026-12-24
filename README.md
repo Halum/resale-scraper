@@ -69,7 +69,7 @@ Both platforms are fetched through [FlareSolverr](https://github.com/FlareSolver
 
 `deploy/run_all.sh` — Kleinanzeigen, every product, sequential (one request at a time, deliberately not parallel by default, keeps request volume low), randomized startup delay so requests don't land on exact bot-like clock tick. Five times daily via cron (`deploy/crontab`, currently 8am/12pm/4pm/8pm/11pm Berlin time).
 
-`deploy/run_all_vinted.sh` — Vinted, its own lower-frequency schedule (10:30am/10:30pm), offset from Kleinanzeigen's slots so both platforms never fire in the same burst. A scrape dying mid-run (e.g. FlareSolverr unreachable) keeps whatever was already found instead of losing the whole run — see `common/vinted_engine.py`'s `collect_flaresolverr()`.
+`deploy/run_all_vinted.sh` (cron paused, only SSDs scrape Vinted) — Vinted, its own lower-frequency schedule (10:30am/10:30pm), offset from Kleinanzeigen's slots so both platforms never fire in the same burst. A scrape dying mid-run (e.g. FlareSolverr unreachable) keeps whatever was already found instead of losing the whole run — see `common/vinted_engine.py`'s `collect_flaresolverr()`.
 
 One-time host setup: `deploy/provision.sh`.
 

@@ -18,8 +18,9 @@ PATH=/usr/local/bin:/usr/bin:/bin
 # slot's tail was drifting into it and tripping the watchdog nightly). Note:
 # 20:30 can overlap Klein's 20:00 slot (Klein jitters up to +30m), so both may
 # hit FlareSolverr at once -- separate session names, no clash, just shared load.
-30 9  * * * /opt/scraper/deploy/run_all_vinted.sh
-30 20 * * * /opt/scraper/deploy/run_all_vinted.sh
+# Paused 2026-12-24: only the SSD hunt scrapes Vinted (run_ssd.sh). Uncomment to resume.
+# 30 9  * * * /opt/scraper/deploy/run_all_vinted.sh
+# 30 20 * * * /opt/scraper/deploy/run_all_vinted.sh
 
 # SSD hunt, every 3 hours at :45, clear of the router downtime at 23:30-23:40.
 45 */3 * * * /opt/scraper/deploy/run_ssd.sh

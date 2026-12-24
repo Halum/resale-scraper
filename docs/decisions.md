@@ -20,3 +20,4 @@
 - Kleinanzeigen hits need "Direkt kaufen". Each size has its own table in the viewer.
 - Runs every 3 hours through `deploy/run_ssd.sh`: 10 listing pages per query on a source's first run, 2 after.
 - Alerts are off (agent-made, 2026-12-24): results are read in the viewer. No posted dates are fetched, so a first run with many hits stays inside its time cap (agent-made, 2026-12-24).
+- Vinted is scraped for SSDs only since 2026-12-24 (Sajjad): the `run_all_vinted.sh` cron lines are commented out.
