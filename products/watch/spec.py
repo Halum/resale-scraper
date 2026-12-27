@@ -11,7 +11,10 @@ MIN_PRICE = CFG["min_price"]
 MAX_PRICE = CFG["max_price"]
 CAT = CFG["kleinanzeigen"]["cat"]
 
-MODEL = re.compile(r"one\s?plus\s*watch\s*3(?![\dr])", re.I)
+_BRAND = r"(?:one[\s-]?plus|(?<!\w)(?:one|1)\+)"
+_WATCH3 = r"(?:smart[\s-]?)?watch\s*3(?!\d|\s?r\b)"
+MODEL = re.compile(
+    rf"{_BRAND}\s*{_WATCH3}|\b{_WATCH3}\s*(?:von |by )?{_BRAND}|\bopwwe251\b", re.I)
 # an accessory counts only when it leads the title or names what the ad is
 BAD = re.compile(
     r"defekt|bastler|ersatzteil|\bsuche\b|broken|not working|\bhs\b|"

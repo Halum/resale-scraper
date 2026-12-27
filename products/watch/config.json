@@ -1,7 +1,7 @@
 {
   "min_price": 40,
-  "max_price": 100,
-  "queries": ["oneplus watch 3", "one plus watch 3"],
+  "max_price": 120,
+  "queries": ["oneplus watch 3", "one plus watch 3", "oneplus watch3", "oneplus smartwatch 3", "opwwe251"],
   "kleinanzeigen": {"cat": "", "sort": "neuste", "first_pages": 3, "pages": 1, "dates": false},
   "vinted": {"first_pages": 3, "pages": 1, "dates": false}
 }
