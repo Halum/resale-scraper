@@ -27,3 +27,11 @@
 - Scope: used iPad 7 (2019) with 128 GB, 25 to 70 € item price, Kleinanzeigen and Vinted, for pen handwriting (Sajjad, 2026-12-24).
 - An ad that states another storage is skipped; one that states none is kept and shows "?GB", because sellers often leave the size out of the title (agent-made, 2026-12-24).
 - Ads without "Direkt kaufen" are kept and labelled. Runs with the SSD and watch hunts, alerts off (agent-made, 2026-12-24).
+
+## intelmac product
+
+- Scope: the cheapest Mac with 32 or 64 GB RAM to run as a desktop: Intel Mac mini 2018, Intel MacBook Pro 2018 to 2020, Mac Studio. Intel is fine as long as it is cheap, and a laptop with a broken screen is fine because it runs on an external monitor (Sajjad, 2026-12-28).
+- Runs every 4 hours through `deploy/run_intelmac.sh` on both sites (Sajjad, 2026-12-28).
+- Item price caps: 400 € for 32 GB, 650 € for 64 GB, 1000 € for a Mac Studio, whose cheapest listing on 2026-12-28 was about 1,190 € (agent-made, 2026-12-28).
+- An ad that names no RAM size is skipped, because most of those are 8 or 16 GB machines (agent-made, 2026-12-28).
+- Alerts are off: results are read in the viewer, 32 and 64 GB in separate tables (agent-made, 2026-12-28).

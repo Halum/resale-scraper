@@ -108,6 +108,8 @@
   <div class="tab" data-tab="ssd500">SSD 500GB</div>
   <div class="tab" data-tab="watch">Watch 3</div>
   <div class="tab" data-tab="ipad7">iPad 7</div>
+  <div class="tab" data-tab="mac64">Mac 64GB</div>
+  <div class="tab" data-tab="mac32">Mac 32GB</div>
   <div class="tab" data-tab="trends">Trends</div>
 </div>
 
@@ -317,6 +319,38 @@
     <th></th>
   </tr></thead><tbody></tbody></table>
   <div class="pager" id="ipad7-match-pager"></div>
+</div>
+
+<div class="panel" id="panel-mac64">
+  <div class="subtitle">Cheapest Mac with 64 GB RAM to use as a desktop: Intel Mac mini 2018 and MacBook Pro up to 650€, Mac Studio up to 1000€. Laptops with a broken screen are kept. Read the ad for faults the title does not name.</div>
+  <h2>Match</h2>
+  <table id="mac64-match" data-spec-suffix="GB"><thead><tr>
+    <th data-col="1" data-type="num">Price</th>
+    <th data-col="2" data-type="num">RAM</th>
+    <th data-col="3" data-type="str">Machine</th>
+    <th data-col="7" data-type="str">Added</th>
+    <th data-col="8" data-type="str">Platform</th>
+    <th data-col="6" data-type="date">Posted</th>
+    <th data-col="4" data-type="str">Listing</th>
+    <th></th>
+  </tr></thead><tbody></tbody></table>
+  <div class="pager" id="mac64-match-pager"></div>
+</div>
+
+<div class="panel" id="panel-mac32">
+  <div class="subtitle">Cheapest Mac with 32 GB RAM to use as a desktop: Intel Mac mini 2018 and MacBook Pro up to 400€, Mac Studio up to 1000€. Laptops with a broken screen are kept. Read the ad for faults the title does not name.</div>
+  <h2>Match</h2>
+  <table id="mac32-match" data-spec-suffix="GB"><thead><tr>
+    <th data-col="1" data-type="num">Price</th>
+    <th data-col="2" data-type="num">RAM</th>
+    <th data-col="3" data-type="str">Machine</th>
+    <th data-col="7" data-type="str">Added</th>
+    <th data-col="8" data-type="str">Platform</th>
+    <th data-col="6" data-type="date">Posted</th>
+    <th data-col="4" data-type="str">Listing</th>
+    <th></th>
+  </tr></thead><tbody></tbody></table>
+  <div class="pager" id="mac32-match-pager"></div>
 </div>
 
 <div class="panel" id="panel-trends">
@@ -843,8 +877,8 @@ async function loadResults(product) {
 
 (async () => {
   try {
-    const [mac, m2, m3, m4, m5, charger, router, ipad, robotvac, ssd, watch, ipad7] = await Promise.all(
-      ['macbook', 'm2', 'm3', 'macbookm4', 'm5', 'charger', 'router', 'ipad', 'robotvac', 'ssd', 'watch', 'ipad7'].map(loadResults));
+    const [mac, m2, m3, m4, m5, charger, router, ipad, robotvac, ssd, watch, ipad7, intelmac] = await Promise.all(
+      ['macbook', 'm2', 'm3', 'macbookm4', 'm5', 'charger', 'router', 'ipad', 'robotvac', 'ssd', 'watch', 'ipad7', 'intelmac'].map(loadResults));
     renderPaged('mac-match', 'mac-match-pager', mac.match, 'macbook', 'mac');
     renderPaged('m2-match', 'm2-match-pager', m2.match, 'm2', 'm2');
     renderPaged('m3-match', 'm3-match-pager', m3.match, 'm3', 'm3');
@@ -858,6 +892,8 @@ async function loadResults(product) {
     renderPaged('ssd500-match', 'ssd500-match-pager', ssd.match.filter(r => r[2] === 500), 'ssd', 'ssd500');
     renderPaged('watch-match', 'watch-match-pager', watch.match, 'watch', 'watch');
     renderPaged('ipad7-match', 'ipad7-match-pager', ipad7.match, 'ipad7', 'ipad7');
+    renderPaged('mac64-match', 'mac64-match-pager', intelmac.match.filter(r => r[2] === 64), 'intelmac', 'mac64');
+    renderPaged('mac32-match', 'mac32-match-pager', intelmac.match.filter(r => r[2] === 32), 'intelmac', 'mac32');
     renderTrends([mac, m2, m3, m4, m5]);
   } catch (e) {
     document.getElementById('err').textContent =
