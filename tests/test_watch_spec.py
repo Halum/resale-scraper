@@ -27,7 +27,7 @@ def test_without_direct_buy_is_labelled_not_skipped():
 
 def test_vinted():
     assert spec.classify({"title": "OnePlus Watch 3", "price": 95, "text": ""}) == ("hit", None, "Vinted", None)
-    assert spec.classify({"title": "OnePlus Watch 3", "price": 101, "text": ""})[3] == "over_cap"
+    assert spec.classify({"title": "OnePlus Watch 3", "price": 121, "text": ""})[3] == "over_cap"
 
 
 @pytest.mark.parametrize("title,desc,reason", [
@@ -45,4 +45,19 @@ def test_skips(title, desc, reason):
 
 
 def test_over_cap():
-    assert kl("OnePlus Watch 3", price=101)[3] == "over_cap"
+    assert kl("OnePlus Watch 3", price=120)[0] == "hit"
+    assert kl("OnePlus Watch 3", price=121)[3] == "over_cap"
+
+
+@pytest.mark.parametrize("title", [
+    "OnePlus Watch3", "One-Plus Watch 3", "One+ Watch 3", "1+ Watch 3",
+    "OnePlus Smartwatch 3", "Oneplus Smart Watch 3", "Watch 3 von OnePlus",
+    "Smartwatch OnePlus OPWWE251",
+])
+def test_title_variations(title):
+    assert kl(title)[0] == "hit"
+
+
+@pytest.mark.parametrize("title", ["Samsung Galaxy Watch 3", "OnePlus Watch 30", "OnePlus Watch 3 R"])
+def test_lookalikes_are_other_models(title):
+    assert kl(title)[3] == "other_model"
