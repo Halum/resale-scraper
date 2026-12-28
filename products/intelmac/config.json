@@ -1,0 +1,11 @@
+{
+  "notify": false,
+  "min_price": 100,
+  "max_price": 1000,
+  "caps": {"32": 400, "64": 650},
+  "studio_cap": 1000,
+  "queries": ["mac mini 2018", "mac mini 32gb", "mac mini 64gb", "mac studio", "macbook pro 2019 32gb", "macbook pro 2018 32gb", "macbook pro 64gb", "macbook pro display defekt"],
+  "queries_vinted": ["mac mini 2018", "mac mini 32", "mac mini 64", "mac studio", "macbook pro 32 2019", "macbook pro 32 2018", "macbook pro 64"],
+  "kleinanzeigen": {"cat": "", "sort": "neuste", "first_pages": 5, "pages": 2, "dates": false},
+  "vinted": {"first_pages": 3, "pages": 1, "dates": false}
+}
