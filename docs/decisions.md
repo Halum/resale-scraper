@@ -16,7 +16,7 @@
 
 ## ssd product
 
-- Scope: used SSDs of any type (external, NVMe, SATA), 500 GB up to 60 € and 1 TB up to 120 € item price, Kleinanzeigen and Vinted. Sajjad's use is Mac Time Machine.
+- Scope: used SSDs of any type (external, NVMe, SATA), 500 GB up to 60 € and 1 TB up to 120 € item price, Kleinanzeigen and Vinted. Judge them as general-purpose drives, not for one fixed use (Sajjad, 2026-12-27).
 - Kleinanzeigen hits need "Direkt kaufen". Each size has its own table in the viewer.
 - Runs every 3 hours through `deploy/run_ssd.sh`: 10 listing pages per query on a source's first run, 2 after.
 - Alerts are off (agent-made, 2026-12-24): results are read in the viewer. No posted dates are fetched, so a first run with many hits stays inside its time cap (agent-made, 2026-12-24).
