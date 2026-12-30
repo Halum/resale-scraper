@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Kleinanzeigen 500 GB and 1 TB SSD hunter. classify()/
+"""Kleinanzeigen 500 GB, 1 TB and 2 TB SSD hunter. classify()/
 combos() live in spec.py; the scrape loop, fetching, DB and export are
 common/kleinanzeigen_engine.py.
 

@@ -17,6 +17,10 @@ def kl(title, price, dk=True):
     ("Seagate Fast SSD 1 TB", 70, 1000, "SSD"),
     ('WD "My Passport" SSD (500GB)', 39, 500, "External"),
     ("Crucial MX500 500GB SSD", 60, 500, "SSD"),
+    ("Kingston XS1000 externe SSD 2 TB", 200, 2000, "External"),
+    ("Disque SSD 2To NVMe", 150, 2000, "NVMe"),
+    ("Samsung 870 QVO SSD 2000GB", 180, 2000, "SSD"),
+    ("2x SSD 1TB", 110, 1000, "SSD"),
 ])
 def test_hits(title, price, size, kind):
     assert kl(title, price) == ("hit", size, kind, None)
@@ -25,6 +29,10 @@ def test_hits(title, price, size, kind):
 @pytest.mark.parametrize("title,price,reason", [
     ("Crucial MX500 500GB SSD", 61, "over_cap"),
     ("Samsung SSD 1TB", 121, "over_cap"),
+    ("Samsung SSD 2TB", 201, "over_cap"),
+    ("SSD 1TB / 2TB", 180, "over_cap"),
+    ("Samsung PM1643 SSD 3.2TB", 150, "other_size"),
+    ("Samsung SSD 12TB", 150, "other_size"),
     ("1TB Toshiba SSD Hybrid", 40, "bad_title"),
     ("SSD 1TB per pezzi di ricambio", 40, "bad_title"),
     ("Festplatte 1TB extern", 40, "no_ssd"),

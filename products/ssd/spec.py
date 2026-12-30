@@ -1,6 +1,6 @@
-"""Classify/combos for used 500 GB and 1 TB SSDs, each size with its own cap.
+"""Classify/combos for used 500 GB, 1 TB and 2 TB SSDs, each size with its own cap.
 
-spec_num = size in GB (500 or 1000, the viewer's two tables), spec_label = kind.
+spec_num = size in GB (500, 1000 or 2000, the viewer's three tables), spec_label = kind.
 Kleinanzeigen hits must offer "Direkt kaufen"; Vinted always has buyer
 protection.
 """
@@ -13,7 +13,9 @@ MAX_PRICE = CFG["max_price"]
 CAT = CFG["kleinanzeigen"]["cat"]
 CAPS = {int(k): v for k, v in CFG["caps"].items()}
 
+# 1 TB comes first: an ad naming several sizes gets the lower cap
 SIZES = {1000: re.compile(r"(?<!\d)(1\s?(tb|to)\b|960\s?g[bo]|1000\s?g[bo]|1024\s?g[bo])", re.I),
+         2000: re.compile(r"(?<![\d.,])(2\s?(tb|to)\b|(1920|2000|2048)\s?g[bo])", re.I),
          500: re.compile(r"(?<!\d)(480|500|512)\s?g[bo]", re.I)}
 SSD = re.compile(r"ssd|nvme|m\.2", re.I)
 # Vinted is Europe-wide, so faults and whole computers are named in several languages
