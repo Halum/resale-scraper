@@ -104,6 +104,7 @@
   <div class="tab" data-tab="router">Router</div>
   <div class="tab" data-tab="robotvac">Robot vac</div>
   <div class="tab" data-tab="ipad">iPad Pro M1</div>
+  <div class="tab" data-tab="ssd2tb">SSD 2TB</div>
   <div class="tab" data-tab="ssd1tb">SSD 1TB</div>
   <div class="tab" data-tab="ssd500">SSD 500GB</div>
   <div class="tab" data-tab="watch">Watch 3</div>
@@ -255,6 +256,22 @@
     <th></th>
   </tr></thead><tbody></tbody></table>
   <div class="pager" id="ipad-match-pager"></div>
+</div>
+
+<div class="panel" id="panel-ssd2tb">
+  <div class="subtitle">Used 2 TB SSDs, ≤200€</div>
+  <h2>Match</h2>
+  <table id="ssd2tb-match" data-spec-suffix="GB"><thead><tr>
+    <th data-col="1" data-type="num">Price</th>
+    <th data-col="2" data-type="num">Size</th>
+    <th data-col="3" data-type="str">Kind</th>
+    <th data-col="7" data-type="str">Added</th>
+    <th data-col="8" data-type="str">Platform</th>
+    <th data-col="6" data-type="date">Posted</th>
+    <th data-col="4" data-type="str">Listing</th>
+    <th></th>
+  </tr></thead><tbody></tbody></table>
+  <div class="pager" id="ssd2tb-match-pager"></div>
 </div>
 
 <div class="panel" id="panel-ssd1tb">
@@ -888,6 +905,7 @@ async function loadResults(product) {
     renderPaged('router-match', 'router-match-pager', router.match, 'router', 'router');
     renderPaged('robotvac-match', 'robotvac-match-pager', robotvac.match, 'robotvac', 'robotvac');
     renderPaged('ipad-match', 'ipad-match-pager', ipad.match, 'ipad', 'ipad');
+    renderPaged('ssd2tb-match', 'ssd2tb-match-pager', ssd.match.filter(r => r[2] === 2000), 'ssd', 'ssd2tb');
     renderPaged('ssd1tb-match', 'ssd1tb-match-pager', ssd.match.filter(r => r[2] === 1000), 'ssd', 'ssd1tb');
     renderPaged('ssd500-match', 'ssd500-match-pager', ssd.match.filter(r => r[2] === 500), 'ssd', 'ssd500');
     renderPaged('watch-match', 'watch-match-pager', watch.match, 'watch', 'watch');

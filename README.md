@@ -1,6 +1,6 @@
 # Resale Scraper
 
-Scrapes Kleinanzeigen + Vinted for underpriced Apple Silicon MacBooks (M1-M5, all tiers) + USB-C GaN chargers (Anker/Ugreen/Baseus) + Xiaomi/Mi/Redmi routers (AX1800/AX3000) + Roborock/Dreame/Xiaomi lidar robot vacuums + 500 GB and 1 TB SSDs + cheap Intel Macs with 32 or 64 GB RAM. Hits stored in per-product SQLite DB. Single static HTML page serves it, sortable/filterable tables + price-trend chart.
+Scrapes Kleinanzeigen + Vinted for underpriced Apple Silicon MacBooks (M1-M5, all tiers) + USB-C GaN chargers (Anker/Ugreen/Baseus) + Xiaomi/Mi/Redmi routers (AX1800/AX3000) + Roborock/Dreame/Xiaomi lidar robot vacuums + 500 GB, 1 TB and 2 TB SSDs + cheap Intel Macs with 32 or 64 GB RAM. Hits stored in per-product SQLite DB. Single static HTML page serves it, sortable/filterable tables + price-trend chart.
 
 ## How it works
 
