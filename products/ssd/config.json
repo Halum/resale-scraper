@@ -3,6 +3,7 @@
   "min_price": 15,
   "max_price": 200,
   "caps": {"2000": 200, "1000": 120, "500": 60},
+  "floors": {"2000": 100},
   "queries": ["ssd 2tb", "nvme 2tb", "ssd 1tb", "nvme 1tb", "ssd 500gb", "nvme 500gb"],
   "kleinanzeigen": {"cat": "", "sort": "neuste", "first_pages": 10, "pages": 2, "dates": false},
   "vinted": {"first_pages": 10, "pages": 2, "dates": false}

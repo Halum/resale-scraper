@@ -12,6 +12,7 @@ MIN_PRICE = CFG["min_price"]
 MAX_PRICE = CFG["max_price"]
 CAT = CFG["kleinanzeigen"]["cat"]
 CAPS = {int(k): v for k, v in CFG["caps"].items()}
+FLOORS = {int(k): v for k, v in CFG["floors"].items()}  # cheaper ones are fakes or empty cases
 
 # 1 TB comes first: an ad naming several sizes gets the lower cap
 SIZES = {1000: re.compile(r"(?<!\d)(1\s?(tb|to)\b|960\s?g[bo]|1000\s?g[bo]|1024\s?g[bo])", re.I),
@@ -46,6 +47,8 @@ def classify(ad):
     price = ad["price"] if vinted else price_of(ad.get("text", ""))
     if price is None or price > CAPS[size]:
         return "skip", size, None, "over_cap"
+    if price < FLOORS.get(size, 0):
+        return "skip", size, None, "under_floor"
     low = title.lower()
     kind = ("External" if re.search(r"extern|portable|passport|\bt[579]\b", low)
             else "NVMe" if "nvme" in low else "SSD")
