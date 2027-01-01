@@ -11,10 +11,9 @@ cd "$(dirname "$0")/.."
 # secret; optional so a host without it yet doesn't fail the whole batch.
 if [ -f .env ]; then set -a; . ./.env; set +a; fi
 
-# Reuse one warm FlareSolverr browser session across all product processes in
-# this run (see common/fetch.py). Distinct from klein's so the two platforms'
-# cookie state never mixes. Never destroyed here -- the janitor GCs it.
-export FLARESOLVERR_SESSION=vinted
+# One fixed FlareSolverr session per product, kept between runs (see
+# common/fetch.py), so the balancer can spread products over its instances.
+# Set per product in the loop below. Never destroyed here -- the janitor GCs it.
 
 mkdir -p logs
 LOG="logs/run-vinted-$(date +%F-%H%M).log"
@@ -31,7 +30,7 @@ FAILURES=()
   # paused (add back to this list to resume): charger 2026-11-12, router and robotvac 2026-12-22
   for product in macbook macbookm4 m2 m3 m5 ipad; do
     echo "== $(date +%T) $product/vinted =="
-    (cd "products/$product" && timeout -k 30 "$PRODUCT_TIMEOUT" uv run python vinted.py)
+    (cd "products/$product" && FLARESOLVERR_SESSION="vinted-$product" timeout -k 30 "$PRODUCT_TIMEOUT" uv run python vinted.py)
     rc=$?
     if [ $rc -eq 124 ]; then
       echo "[$product] vinted TIMED OUT after $PRODUCT_TIMEOUT -- killed"
