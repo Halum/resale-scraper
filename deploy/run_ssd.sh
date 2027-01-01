@@ -5,8 +5,9 @@ set -uo pipefail
 cd "$(dirname "$0")/.."
 if [ -f .env ]; then set -a; . ./.env; set +a; fi
 
-# own warm session, so it never shares cookies with a klein/vinted run
-export FLARESOLVERR_SESSION=3h
+# One fixed FlareSolverr session per product, kept between runs (see
+# common/fetch.py), so the balancer can spread products over its instances.
+# Set per product in the loop below. Never destroyed here -- the janitor GCs it.
 
 mkdir -p logs
 LOG="logs/run-3h-$(date +%F-%H%M).log"
@@ -16,8 +17,9 @@ FAILURES=()
 {
   for product in ssd watch ipad7; do
     for platform in kleinanzeigen vinted; do
+      session="${platform/kleinanzeigen/klein}-$product"
       echo "== $(date +%T) $product/$platform =="
-      (cd "products/$product" && timeout -k 30 45m uv run python "$platform.py")
+      (cd "products/$product" && FLARESOLVERR_SESSION="$session" timeout -k 30 45m uv run python "$platform.py")
       rc=$?
       [ $rc -ne 0 ] && FAILURES+=("$product: $platform failed rc=$rc")
     done

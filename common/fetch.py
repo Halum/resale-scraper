@@ -9,9 +9,11 @@ that whole failure class disappears.
 
 Sessions: FlareSolverr can keep a warm browser context alive between calls
 (sessions.create), which skips the per-request Chrome launch -- measured ~13s
-sessionless vs ~8.6s warm on a Vinted catalog page. We reuse one named session
-per platform (FLARESOLVERR_SESSION=klein|vinted, set by the run scripts), shared
-server-side across every product process in a run. We never destroy it on our
+sessionless vs ~8.6s warm on a Vinted catalog page. We reuse one fixed
+session per product and platform (FLARESOLVERR_SESSION=klein-<product> or
+vinted-<product>, set by the run scripts), kept between runs. A session lives on
+one FlareSolverr instance, so one name for everything would put the whole load
+on a single machine. We never destroy it on our
 own initiative (the flaresolverr-janitor sidecar GCs sessions older than 72h),
 only reactively when a fetch through it fails -- see fetch_html's docstring.
 A missing session is auto-recreated on demand, so a janitor sweep, a
@@ -26,7 +28,7 @@ import urllib.error
 import urllib.request
 
 ENDPOINT = os.environ.get("FLARESOLVERR_URL", "")
-# Session name for this process, set per-platform by the run scripts. Empty in
+# Session name for this process, set per product by the run scripts. Empty in
 # manual/one-off runs -> sessionless, which is fine.
 DEFAULT_SESSION = os.environ.get("FLARESOLVERR_SESSION", "")
 
