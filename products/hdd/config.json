@@ -1,0 +1,11 @@
+{
+  "notify": false,
+  "min_price": 20,
+  "max_price": 250,
+  "floor_per_tb": 10,
+  "cap_per_tb": 30,
+  "queries": ["externe festplatte 2tb", "externe festplatte 3tb", "externe festplatte 4tb", "externe festplatte 5tb", "wd elements 2tb", "wd my passport", "seagate portable", "seagate expansion portable", "seagate backup plus", "seagate one touch", "toshiba canvio", "lacie rugged"],
+  "queries_vinted": ["externe festplatte 2tb", "externe festplatte 4tb", "externe festplatte 5tb", "disque dur externe 2to", "disque dur externe 4to", "disque dur externe 5to", "hard disk esterno 2tb", "hard disk esterno 4tb", "disco duro externo 2tb", "external hard drive 2tb", "external hard drive 4tb", "wd my passport tb", "wd elements tb", "seagate tb", "toshiba canvio tb"],
+  "kleinanzeigen": {"cat": "", "sort": "neuste", "first_pages": 3, "pages": 2, "dates": false},
+  "vinted": {"first_pages": 2, "pages": 1, "dates": false}
+}

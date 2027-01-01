@@ -1,10 +1,10 @@
 # Resale Scraper
 
-Scrapes Kleinanzeigen + Vinted for underpriced Apple Silicon MacBooks (M1-M5, all tiers) + USB-C GaN chargers (Anker/Ugreen/Baseus) + Xiaomi/Mi/Redmi routers (AX1800/AX3000) + Roborock/Dreame/Xiaomi lidar robot vacuums + 500 GB, 1 TB and 2 TB SSDs + cheap Intel Macs with 32 or 64 GB RAM. Hits stored in per-product SQLite DB. Single static HTML page serves it, sortable/filterable tables + price-trend chart.
+Scrapes Kleinanzeigen + Vinted for underpriced Apple Silicon MacBooks (M1-M5, all tiers) + USB-C GaN chargers (Anker/Ugreen/Baseus) + Xiaomi/Mi/Redmi routers (AX1800/AX3000) + Roborock/Dreame/Xiaomi lidar robot vacuums + 500 GB, 1 TB and 2 TB SSDs + portable hard drives from 2 TB + cheap Intel Macs with 32 or 64 GB RAM. Hits stored in per-product SQLite DB. Single static HTML page serves it, sortable/filterable tables + price-trend chart.
 
 ## How it works
 
-Each **product** (`products/macbook/`, `products/macbookm4/`, `products/m2/`, `products/m3/`, `products/m5/`, `products/charger/`, `products/router/`, `products/robotvac/`, `products/ipad/`, `products/ssd/`, `products/watch/`, `products/ipad7/`, `products/intelmac/`) = folder with:
+Each **product** (`products/macbook/`, `products/macbookm4/`, `products/m2/`, `products/m3/`, `products/m5/`, `products/charger/`, `products/router/`, `products/robotvac/`, `products/ipad/`, `products/ssd/`, `products/watch/`, `products/ipad7/`, `products/intelmac/`, `products/hdd/`) = folder with:
 
 - `config.json` — price range, RAM/wattage targets, chip/brand list, fallback queries, per-platform search params.
 - `spec.py` — only product-specific logic. `classify(ad) -> (verdict, spec_num, spec_label, reason)` + `combos() -> [search queries]` for Kleinanzeigen. Vinted's own search wants every query word to roughly match the title, so a keyword that's fine for Kleinanzeigen (e.g. "router") can silently miss listings titled differently ("mesh system", or the same word in another language). Every product except the MacBook family defines a separate, usually narrower `combos_vinted()` (see `products/charger/spec.py`, `products/router/spec.py`) passed to `vinted.py` instead of the Kleinanzeigen `combos`.
@@ -75,6 +75,6 @@ One-time host setup: `deploy/provision.sh`.
 
 `deploy/run_ssd.sh` — SSDs, OnePlus Watch 3 and iPad 7 128 GB, both platforms, every 3 hours.
 
-`deploy/run_intelmac.sh`: Intel Macs with 32 or 64 GB RAM, both platforms, every 4 hours.
+`deploy/run_intelmac.sh`: Intel Macs with 32 or 64 GB RAM and portable hard drives from 2 TB, both platforms, every 4 hours.
 
 `common/check_sold.py` — separate daily cron job (6am), sweeps every non-hidden Kleinanzeigen ad, hides ones that turned out sold/reserved/ deleted, sends one combined Telegram summary. Kleinanzeigen-only — Vinted has no equivalent sold-detection yet.

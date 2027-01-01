@@ -25,7 +25,7 @@ PATH=/usr/local/bin:/usr/bin:/bin
 # SSD, watch and iPad 7 hunts, every 3 hours at :45, clear of the router downtime at 23:30-23:40.
 45 */3 * * * /opt/scraper/deploy/run_ssd.sh
 
-# Intel Mac hunt, every 4 hours (02:15, 06:15, ... 22:15), clear of the router downtime at 23:30-23:40.
+# Intel Mac and portable hard drive hunts, every 4 hours (02:15, 06:15, ... 22:15), clear of the router downtime at 23:30-23:40.
 15 2-22/4 * * * /opt/scraper/deploy/run_intelmac.sh
 
 # Sold-ad sweep, once daily. Dated log file so run_all.sh's 30-day prune

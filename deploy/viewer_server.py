@@ -13,6 +13,7 @@ from common.store import rows_by_bucket, set_meta
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DBS = {
+    "hdd": ROOT / "products" / "hdd" / "hunt.db",
     "intelmac": ROOT / "products" / "intelmac" / "hunt.db",
     "ipad7": ROOT / "products" / "ipad7" / "hunt.db",
     "watch": ROOT / "products" / "watch" / "hunt.db",
