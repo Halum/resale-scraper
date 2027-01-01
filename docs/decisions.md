@@ -36,3 +36,11 @@
 - Item price caps: 400 € for 32 GB, 650 € for 64 GB, 1000 € for a Mac Studio, whose cheapest listing on 2026-12-28 was about 1,190 € (agent-made, 2026-12-28).
 - An ad that names no RAM size is skipped, because most of those are 8 or 16 GB machines (agent-made, 2026-12-28).
 - Alerts are off: results are read in the viewer, 32 and 64 GB in separate tables (agent-made, 2026-12-28).
+
+## hdd product
+
+- Scope: used portable hard drives of 2 TB and more, Kleinanzeigen and Vinted, every 4 hours (Sajjad, 2027-01-01). It shares `deploy/run_intelmac.sh` with the Intel Mac hunt, which already has that schedule (agent-made, 2027-01-01).
+- Portable means 2.5 inch and USB-powered: titles naming 3.5 inch, a power supply or a desktop model are skipped (agent-made, 2027-01-01). A desktop drive whose title does not say so still gets through.
+- Price band 10 to 30 € per TB, item price, up to 250 €. A new 4 TB drive cost about 160 € in late December 2026, 40 € per TB (agent-made, 2027-01-01).
+- Vinted hits need a known drive brand: no-name "4 TB" drives for 20 to 43 € are almost certainly fakes (agent-made, 2027-01-01).
+- Kleinanzeigen ads without "Direkt kaufen" are kept and labelled. Alerts are off: results are read in the viewer (agent-made, 2027-01-01).

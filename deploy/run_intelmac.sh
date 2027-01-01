@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Cron entry point -- Intel Mac hunt (Kleinanzeigen + Vinted), every 4 hours.
+# Cron entry point -- Intel Mac and portable hard drive hunts (Kleinanzeigen + Vinted), every 4 hours.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 if [ -f .env ]; then set -a; . ./.env; set +a; fi
@@ -13,7 +13,7 @@ sleep $((RANDOM % 600))
 
 FAILURES=()
 {
-  for product in intelmac; do
+  for product in intelmac hdd; do
     for platform in kleinanzeigen vinted; do
       echo "== $(date +%T) $product/$platform =="
       (cd "products/$product" && timeout -k 30 45m uv run python "$platform.py")

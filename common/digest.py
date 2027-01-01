@@ -18,7 +18,7 @@ PRODUCTS = [("macbook", "MacBook"), ("macbookm4", "M4"), ("m5", "M5"),
             ("charger", "Charger"), ("router", "Router"),
             ("robotvac", "RobotVac"), ("ssd", "SSD"),
             ("watch", "Watch"), ("ipad7", "iPad 7"),
-            ("intelmac", "Intel Mac")]
+            ("intelmac", "Intel Mac"), ("hdd", "HDD")]
 
 
 def counts(db, cutoff):
