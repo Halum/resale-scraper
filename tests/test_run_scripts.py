@@ -20,7 +20,7 @@ STUBS = {
 @pytest.mark.parametrize("script,products,platforms", [
     ("run_all.sh", RUN_ALL, ["kleinanzeigen"]),
     ("run_all_vinted.sh", RUN_ALL, ["vinted"]),
-    ("run_ssd.sh", ["ssd", "watch", "ipad7"], ["kleinanzeigen", "vinted"]),
+    ("run_ssd.sh", ["ssd", "watch", "pixelwatch", "ipad7"], ["kleinanzeigen", "vinted"]),
     ("run_intelmac.sh", ["intelmac", "hdd"], ["kleinanzeigen", "vinted"]),
 ])
 def test_one_session_per_product(tmp_path, script, products, platforms):

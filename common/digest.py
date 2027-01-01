@@ -17,7 +17,7 @@ PRODUCTS = [("macbook", "MacBook"), ("macbookm4", "M4"), ("m5", "M5"),
             ("m2", "M2"), ("m3", "M3"), ("ipad", "iPad"),
             ("charger", "Charger"), ("router", "Router"),
             ("robotvac", "RobotVac"), ("ssd", "SSD"),
-            ("watch", "Watch"), ("ipad7", "iPad 7"),
+            ("watch", "Watch"), ("pixelwatch", "Pixel W3"), ("ipad7", "iPad 7"),
             ("intelmac", "Intel Mac"), ("hdd", "HDD")]
 
 

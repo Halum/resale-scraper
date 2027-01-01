@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Cron entry point -- SSD, watch and iPad 7 hunts (Kleinanzeigen + Vinted), every 3 hours.
+# Cron entry point -- SSD, OnePlus Watch 3, Pixel Watch 3 and iPad 7 hunts (Kleinanzeigen + Vinted), every 3 hours.
 # Separate from run_all.sh because the other products run less often.
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -15,7 +15,7 @@ sleep $((RANDOM % 600))
 
 FAILURES=()
 {
-  for product in ssd watch ipad7; do
+  for product in ssd watch pixelwatch ipad7; do
     for platform in kleinanzeigen vinted; do
       session="${platform/kleinanzeigen/klein}-$product"
       echo "== $(date +%T) $product/$platform =="

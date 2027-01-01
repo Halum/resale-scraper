@@ -108,7 +108,8 @@
   <div class="tab" data-tab="ssd2tb">SSD 2TB</div>
   <div class="tab" data-tab="ssd1tb">SSD 1TB</div>
   <div class="tab" data-tab="ssd500">SSD 500GB</div>
-  <div class="tab" data-tab="watch">Watch 3</div>
+  <div class="tab" data-tab="watch">OnePlus Watch 3</div>
+  <div class="tab" data-tab="pixelwatch">Pixel Watch 3</div>
   <div class="tab" data-tab="ipad7">iPad 7</div>
   <div class="tab" data-tab="mac64">Mac 64GB</div>
   <div class="tab" data-tab="mac32">Mac 32GB</div>
@@ -324,7 +325,7 @@
 </div>
 
 <div class="panel" id="panel-watch">
-  <div class="subtitle">OnePlus Watch 3, 46 mm only, ≤100€. "?mm": the ad states no size, check the photos.</div>
+  <div class="subtitle">OnePlus Watch 3, 46 mm only, ≤120€. "?mm": the ad states no size, check the photos.</div>
   <h2>Match</h2>
   <table id="watch-match" data-spec-suffix="mm"><thead><tr>
     <th data-col="1" data-type="num">Price</th>
@@ -337,6 +338,22 @@
     <th></th>
   </tr></thead><tbody></tbody></table>
   <div class="pager" id="watch-match-pager"></div>
+</div>
+
+<div class="panel" id="panel-pixelwatch">
+  <div class="subtitle">Google Pixel Watch 3, 45 mm only, ≤100€. "?mm": the ad states no size, ask the seller.</div>
+  <h2>Match</h2>
+  <table id="pixelwatch-match" data-spec-suffix="mm"><thead><tr>
+    <th data-col="1" data-type="num">Price</th>
+    <th data-col="2" data-type="num">Size</th>
+    <th data-col="3" data-type="str">Pay</th>
+    <th data-col="7" data-type="str">Added</th>
+    <th data-col="8" data-type="str">Platform</th>
+    <th data-col="6" data-type="date">Posted</th>
+    <th data-col="4" data-type="str">Listing</th>
+    <th></th>
+  </tr></thead><tbody></tbody></table>
+  <div class="pager" id="pixelwatch-match-pager"></div>
 </div>
 
 <div class="panel" id="panel-ipad7">
@@ -911,8 +928,8 @@ async function loadResults(product) {
 
 (async () => {
   try {
-    const [mac, m2, m3, m4, m5, charger, router, ipad, robotvac, ssd, watch, ipad7, intelmac, hdd] = await Promise.all(
-      ['macbook', 'm2', 'm3', 'macbookm4', 'm5', 'charger', 'router', 'ipad', 'robotvac', 'ssd', 'watch', 'ipad7', 'intelmac', 'hdd'].map(loadResults));
+    const [mac, m2, m3, m4, m5, charger, router, ipad, robotvac, ssd, watch, pixelwatch, ipad7, intelmac, hdd] = await Promise.all(
+      ['macbook', 'm2', 'm3', 'macbookm4', 'm5', 'charger', 'router', 'ipad', 'robotvac', 'ssd', 'watch', 'pixelwatch', 'ipad7', 'intelmac', 'hdd'].map(loadResults));
     renderPaged('mac-match', 'mac-match-pager', mac.match, 'macbook', 'mac');
     renderPaged('m2-match', 'm2-match-pager', m2.match, 'm2', 'm2');
     renderPaged('m3-match', 'm3-match-pager', m3.match, 'm3', 'm3');
@@ -927,6 +944,7 @@ async function loadResults(product) {
     renderPaged('ssd1tb-match', 'ssd1tb-match-pager', ssd.match.filter(r => r[2] === 1000), 'ssd', 'ssd1tb');
     renderPaged('ssd500-match', 'ssd500-match-pager', ssd.match.filter(r => r[2] === 500), 'ssd', 'ssd500');
     renderPaged('watch-match', 'watch-match-pager', watch.match, 'watch', 'watch');
+    renderPaged('pixelwatch-match', 'pixelwatch-match-pager', pixelwatch.match, 'pixelwatch', 'pixelwatch');
     renderPaged('ipad7-match', 'ipad7-match-pager', ipad7.match, 'ipad7', 'ipad7');
     renderPaged('mac64-match', 'mac64-match-pager', intelmac.match.filter(r => r[2] === 64), 'intelmac', 'mac64');
     renderPaged('mac32-match', 'mac32-match-pager', intelmac.match.filter(r => r[2] === 32), 'intelmac', 'mac32');

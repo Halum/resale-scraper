@@ -16,6 +16,7 @@ DBS = {
     "hdd": ROOT / "products" / "hdd" / "hunt.db",
     "intelmac": ROOT / "products" / "intelmac" / "hunt.db",
     "ipad7": ROOT / "products" / "ipad7" / "hunt.db",
+    "pixelwatch": ROOT / "products" / "pixelwatch" / "hunt.db",
     "watch": ROOT / "products" / "watch" / "hunt.db",
     "ssd": ROOT / "products" / "ssd" / "hunt.db",
     "robotvac": ROOT / "products" / "robotvac" / "hunt.db",
