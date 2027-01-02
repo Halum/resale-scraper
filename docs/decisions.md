@@ -44,3 +44,10 @@
 - Price band 10 to 30 € per TB, item price, up to 250 €. A new 4 TB drive cost about 160 € in late December 2026, 40 € per TB (agent-made, 2027-01-01).
 - Vinted hits need a known drive brand: no-name "4 TB" drives for 20 to 43 € are almost certainly fakes (agent-made, 2027-01-01).
 - Kleinanzeigen ads without "Direkt kaufen" are kept and labelled. Alerts are off: results are read in the viewer (agent-made, 2027-01-01).
+
+## pixelwatch product
+
+- Scope: used Google Pixel Watch 3, Kleinanzeigen and Vinted (Sajjad, 2027-01-02). It runs every 3 hours with the OnePlus Watch 3 hunt in `deploy/run_ssd.sh` (agent-made, 2027-01-02).
+- 45 mm only, 40 to 100 € item price (agent-made, 2027-01-02). An ad that states no size is kept and shows "?mm".
+- Titles naming a demo unit are skipped, because shop demo watches may not pair with a phone (agent-made, 2027-01-02).
+- Ads without "Direkt kaufen" are kept and labelled (agent-made, 2027-01-02).

@@ -1,0 +1,7 @@
+{
+  "min_price": 40,
+  "max_price": 100,
+  "queries": ["pixel watch 3", "pixel watch3", "pixelwatch 3", "google watch 3"],
+  "kleinanzeigen": {"cat": "", "sort": "neuste", "first_pages": 3, "pages": 1, "dates": false},
+  "vinted": {"first_pages": 3, "pages": 1, "dates": false}
+}
